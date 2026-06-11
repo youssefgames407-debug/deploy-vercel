@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Ibtissame 🎂💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffb6d9,#ffd6f5,#d8c4ff,#c7f0ff);
+text-align:center;
+}
+
+h1{
+margin-top:50px;
+font-size:60px;
+font-family:'Pacifico',cursive;
+color:white;
+text-shadow:
+0 0 10px #ff69b4,
+0 0 20px #ff1493,
+0 0 40px purple;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.05);
+}
+}
+
+.subtitle{
+margin-top:20px;
+font-size:25px;
+color:white;
+font-weight:bold;
+}
+
+.question{
+margin-top:90px;
+font-size:35px;
+font-weight:bold;
+color:white;
+text-shadow:0 0 10px hotpink;
+}
+
+button{
+padding:15px 35px;
+font-size:24px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:20px;
+box-shadow:0 0 20px pink;
+transition:.2s;
+}
+
+#yes{
+background:#ff4fa3;
+color:white;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:white;
+color:#ff4fa3;
+position:absolute;
+}
+
+.footer{
+position:absolute;
+bottom:20px;
+width:100%;
+font-size:22px;
+font-weight:bold;
+color:white;
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:35px;
+width:600px;
+max-width:90%;
+border-radius:30px;
+border:6px solid #ff69b4;
+box-shadow:0 0 50px hotpink;
+z-index:9999;
+animation:pop .5s;
+}
+
+@keyframes pop{
+from{
+transform:translate(-50%,-50%) scale(0);
+}
+to{
+transform:translate(-50%,-50%) scale(1);
+}
+}
+
+.popupTitle{
+font-family:'Pacifico',cursive;
+font-size:50px;
+color:#8e24aa;
+text-shadow:0 0 10px pink;
+}
+
+.popupText{
+margin-top:20px;
+font-size:30px;
+font-weight:bold;
+color:#ff1493;
+}
+
+.closeBtn{
+margin-top:25px;
+padding:12px 30px;
+background:#ff4fa3;
+color:white;
+border:none;
+border-radius:25px;
+font-size:20px;
+cursor:pointer;
+}
+
+/* Floating emojis */
+
+.emoji{
+position:absolute;
+font-size:30px;
+pointer-events:none;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(110vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<h1>
+🎂 Happy Birthday<br>
+The Sweetest Girl<br>
+Ibtissame 💖✨
+</h1>
+
+<div class="subtitle">
+🌸🎀 Wishing you happiness, joy and lots of cake! 🎀🌸
+</div>
+
+<div class="question">
+💕 Do you have a crush on me? 😆💕
+</div>
+
+<br>
+
+<button id="yes">
+Yes 💖
+</button>
+
+<button id="no">
+No 🙈
+</button>
+
+<div class="footer">
+🎉 Happy Birthday Best Cousin 🎉
+</div>
+
+<script>
+
+// YES BUTTON
+
+document.getElementById("yes").onclick=function(){
+
+document.body.insertAdjacentHTML("beforeend",`
+
+<div class="popup">
+
+<div class="popupTitle">
+😂💕 Hahaha, I knew it! 💕😂
+</div>
+
+<div class="popupText">
+I'm joking 😆🌸
+
+<br><br>
+
+🎂🥳 Happy Birthday Best Cousin 🎉💖
+
+</div>
+
+<button class="closeBtn"
+onclick="this.parentElement.remove()">
+
+💖 Close
+
+</button>
+
+</div>
+
+`);
+
+};
+
+
+// NO BUTTON RUNS AWAY
+
+let noBtn=document.getElementById("no");
+
+function moveButton(){
+
+let x=Math.random()*(window.innerWidth-180);
+let y=Math.random()*(window.innerHeight-120);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+
+
+// FLOATING EMOJIS
+
+let emojis=[
+"💖","💕","💗","💝","✨",
+"🎂","🎉","🎊","🥳",
+"🎀","🌸","🩷"
+];
+
+setInterval(()=>{
+
+let emoji=document.createElement("div");
+
+emoji.className="emoji";
+
+emoji.innerHTML=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+emoji.style.left=Math.random()*100+"vw";
+
+emoji.style.animationDuration=
+(Math.random()*5+5)+"s";
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>{
+emoji.remove();
+},10000);
+
+},250);
+
+</script>
+
+</body>
+</html>
